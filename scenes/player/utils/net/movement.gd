@@ -2,6 +2,8 @@ class_name PlayerUtilsNetMovement
 extends PlayerUtilsProvider
 
 
+## Can be kept as a feature to draw a ghost at the server pose to compare
+## against
 func apply_server_pose():
 	var ss: PackedFloat32Array = UdpClient.players.latest(p.sid)
 	if ss.is_empty():

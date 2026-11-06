@@ -48,10 +48,6 @@ func _init():
 	utils = PlayerUtils.new(self)
 
 
-func _physics_process(_delta: float):
-	self.move_and_slide()
-
-
 func _process(delta: float):
 	var target: float = _CROUCH_HEIGHT if _is_crouching else _HEIGHT
 	_height = move_toward(_height, target, _CROUCH_SPEED * delta)

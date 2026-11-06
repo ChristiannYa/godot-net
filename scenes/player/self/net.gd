@@ -11,14 +11,6 @@ extends Node
 var _oneshot_ctr := UdpOneShotCounter.new()
 
 
-func _process(_delta: float):
-	# pass
-	# This call is harmless for the moment because the player is moved only by
-	# the server. Whenever client-side prediction is added, applying the server
-	# pose every frame would overwrite the predicted position.
-	player.utils.net.movement.apply_server_pose()
-
-
 func _physics_process(_delta: float):
 	_handle_intent_send()
 
@@ -40,3 +32,30 @@ func _handle_intent_send():
 
 	var seq: int = UdpClient.sender.intent_seq()
 	UdpClient.locsim.tick(seq, mv.x, mv.y, cam_yaw, is_crouching, jump_ct)
+	_apply_predicted_pose()
+
+
+func _apply_predicted_pose():
+	# Cover the frames between the scene being added and seed running in the
+	# spawn handler
+	if !UdpClient.locsim.is_seeded():
+		return
+
+	var pos: Vector3 = UdpClient.locsim.render_pos()
+	(
+		player
+		. set_pose(
+			(
+				Player
+				. Pose
+				. new(
+					pos.x,
+					pos.y,
+					pos.z,
+					0.0,
+					UdpClient.locsim.is_crouching(),
+				)
+			),
+			Player.YawSource.LOCAL
+		)
+	)

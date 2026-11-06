@@ -8,9 +8,6 @@ const _CAM_PITCH_MAX: float = deg_to_rad(70)
 @onready var camera_controller: Node3D = $CameraController
 @onready var spring_arm: SpringArm3D = $CameraController/SpringArm3D
 
-# func _ready():
-# 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-
 
 func _input(event: InputEvent):
 	if (
@@ -33,9 +30,7 @@ func _cam_handle_mouse_control(x: float, y: float):
 	camera_controller.rotate_y(-x * _MOUSE_SENS)
 	set_yaw(camera_controller.rotation.y)
 	spring_arm.rotation.x = clamp(
-		spring_arm.rotation.x - y * _MOUSE_SENS,
-		_CAM_PITCH_MIN,
-		_CAM_PITCH_MAX
+		spring_arm.rotation.x - y * _MOUSE_SENS, _CAM_PITCH_MIN, _CAM_PITCH_MAX
 	)
 
 
