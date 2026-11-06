@@ -28,10 +28,11 @@ func _handle_intent_send():
 	var mv: Vector2 = Input.get_vector("m_left", "m_right", "m_fwd", "m_back")
 	var cam_yaw: float = player.cam_yaw()
 	var is_crouching: bool = Input.is_action_pressed("m_crouch")
-	UdpClient.sender.intent(mv, cam_yaw, is_crouching, jump_ct)
 
 	var seq: int = UdpClient.sender.intent_seq()
+	UdpClient.sender.intent(mv, cam_yaw, is_crouching, jump_ct)
 	UdpClient.locsim.tick(seq, mv.x, mv.y, cam_yaw, is_crouching, jump_ct)
+
 	_apply_predicted_pose()
 
 
