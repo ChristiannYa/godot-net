@@ -2,9 +2,7 @@ class_name PlayerRemote
 extends Player
 
 
-func _process(delta: float):
-	super._process(delta)
-
+func _process(_delta: float):
 	var ss: PackedFloat32Array = UdpClient.players.sample(
 		sid, UdpClient.state.render_t(UTime.now_s())
 	)
@@ -12,6 +10,5 @@ func _process(delta: float):
 		return
 
 	set_pose(
-		Player.Pose.new(ss[0], ss[1], ss[2], ss[3], ss[4] == 1.0),
-		Player.YawSource.SERVER
+		Player.Pose.new(ss[0], ss[1], ss[2], ss[3]), Player.YawSource.SERVER
 	)

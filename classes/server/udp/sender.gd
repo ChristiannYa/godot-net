@@ -40,9 +40,9 @@ func due_rel():
 		_peer.put_packet(bytes)
 
 
-func intent(mv: Vector2, yaw: float, is_crouching: bool, jump_ct: int):
+func intent(mv: Vector2, yaw: float, jump_ct: int):
 	var pkt := UdpClient.codec.encode_intent(
-		_intent_seq, mv.x, mv.y, yaw, is_crouching, jump_ct
+		_intent_seq, mv.x, mv.y, yaw, jump_ct
 	)
 	_peer.put_packet(pkt)
 

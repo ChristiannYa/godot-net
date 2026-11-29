@@ -36,17 +36,13 @@ func _on_players_updated_sig():
 
 func _handle_spawn(resr: PackedScene, sid: int):
 	var pose := UdpClient.players.latest(sid)
-	var hsv := UdpClient.players.color(sid)
-	if pose.is_empty() or hsv.is_empty():
+	if pose.is_empty():
 		return  # Not everything is known yet
 
-	var color := Color.from_hsv(hsv[0], hsv[1], hsv[2])
 	SignalHub.emit_add_scene_at_transform(
 		Transform3D(Basis(), _get_spawn_pos(pose)),
 		resr,
-		func(player: Player):
-			player.sid = sid
-			player.color = color
+		func(player: Player): player.sid = sid
 	)
 
 	if resr == _PLAYER_SELF:
