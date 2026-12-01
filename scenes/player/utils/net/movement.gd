@@ -2,14 +2,19 @@ class_name PlayerUtilsNetMovement
 extends PlayerUtilsProvider
 
 
-## Can be kept as a feature to draw a ghost at the server pose to compare
-## against
-func apply_server_pose():
-	var ss: PackedFloat32Array = UdpClient.players.latest(p.sid)
-	if ss.is_empty():
+## Moves the player to the pose in `ss`.
+## Does nothing unless it holds a full pose (it's empty until one is
+## received).
+func apply_ss(ss: PackedFloat32Array, yaw_src: Player.YawSource):
+	if ss.size() != PlayerPoseIdx.STRIDE:
 		return
 
 	p.set_pose(
-		Player.Pose.new(ss[0], ss[1], ss[2], ss[3], ss[4] == 1.0),
-		Player.YawSource.LOCAL
+		Player.Pose.new(
+			ss[PlayerPoseIdx.X],
+			ss[PlayerPoseIdx.Y],
+			ss[PlayerPoseIdx.Z],
+			ss[PlayerPoseIdx.YAW]
+		),
+		yaw_src
 	)

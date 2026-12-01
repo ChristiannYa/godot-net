@@ -32,7 +32,7 @@ func _init():
 	conf = PlayerConf.new(self)
 
 
-## `LOCAl` is for `PlayerSelf` because the camera already turns the body
+## `LOCAL` is for `PlayerSelf` because the camera already turns the body
 ## instantly. Applying the server's yaw would snap it back to an old value
 ## each snapshot.
 func set_pose(pose: Player.Pose, yaw_src: Player.YawSource):
@@ -44,7 +44,7 @@ func set_pose(pose: Player.Pose, yaw_src: Player.YawSource):
 		set_yaw(pose.yaw)
 
 
-## Turns the visible _body, not the root, so that children of the root (like
-## the camera on PlayerSelf) don't inherit the roatation
+## Turns the visible body, not the root, so that children of the root (like
+## the camera on PlayerSelf) don't inherit the rotation
 func set_yaw(yaw: float):
 	_body.rotation.y = yaw
