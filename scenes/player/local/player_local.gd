@@ -1,4 +1,4 @@
-class_name PlayerSelf
+class_name PlayerLocal
 extends Player
 
 const _MOUSE_SENS := 0.003

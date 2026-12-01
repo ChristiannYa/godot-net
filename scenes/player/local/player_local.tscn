@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://mag281hec0s4"]
 
 [ext_resource type="PackedScene" uid="uid://db0lri614ij81" path="res://scenes/player/player.tscn" id="1_1g5gh"]
-[ext_resource type="Script" uid="uid://c6dw1nnbks5v2" path="res://scenes/player/self/player_self.gd" id="2_bwhlj"]
-[ext_resource type="Script" uid="uid://b3q5vv630s4de" path="res://scenes/player/self/net.gd" id="3_q7lxc"]
+[ext_resource type="Script" uid="uid://351da4262k08" path="res://scenes/player/local/player_local.gd" id="2_2yv6c"]
+[ext_resource type="Script" uid="uid://b3q5vv630s4de" path="res://scenes/player/local/net.gd" id="3_q7lxc"]
 
-[node name="PlayerSelf" unique_id=189855238 instance=ExtResource("1_1g5gh")]
-script = ExtResource("2_bwhlj")
+[node name="PlayerLocal" unique_id=189855238 instance=ExtResource("1_1g5gh")]
+script = ExtResource("2_2yv6c")
 
 [node name="CameraController" type="Node3D" parent="." index="3" unique_id=153969306]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

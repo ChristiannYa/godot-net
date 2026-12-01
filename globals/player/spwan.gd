@@ -2,7 +2,7 @@ class_name PlayerSpawn
 extends Node
 
 const _PLAYER_SELF: PackedScene = preload(
-	"res://scenes/player/self/player_self.tscn"
+	"res://scenes/player/local/player_local.tscn"
 )
 const _PLAYER_REMOTE: PackedScene = preload(
 	"res://scenes/player/remote/player_remote.tscn"

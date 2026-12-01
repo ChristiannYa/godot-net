@@ -1,6 +1,6 @@
 extends Node
 
-@onready var player: PlayerSelf = self.get_parent()
+@onready var player: PlayerLocal = self.get_parent()
 
 # The counter now lives and dies with the node, while prev_edges lives in
 # UdpLocalSim on the global. If the node were ever recreated, the counter would
@@ -42,19 +42,6 @@ func _apply_predicted_pose():
 		return
 
 	var pos: Vector3 = UdpClient.locsim.render_pos()
-	(
-		player
-		. set_pose(
-			(
-				Player
-				. Pose
-				. new(
-					pos.x,
-					pos.y,
-					pos.z,
-					0.0,
-				)
-			),
-			Player.YawSource.LOCAL
-		)
+	player.set_pose(
+		Player.Pose.new(pos.x, pos.y, pos.z, 0.0), Player.YawSource.LOCAL
 	)
