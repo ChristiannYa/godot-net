@@ -11,7 +11,7 @@ var state := UdpState.create()
 
 # every call crosses rust, so we call it once here
 var players := state.players()
-var locsim := state.locsim()
+var localsim := state.localsim()
 
 
 func _ready():

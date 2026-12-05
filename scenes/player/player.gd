@@ -26,6 +26,11 @@ var conf: PlayerConf
 
 var sid: int = -1
 
+# Debug: drawn moves faster than this (m/s) count as jump. 1.5x SPEED
+const _JUMP_SPEED := 9.0
+var _last_pos := Vector3.INF
+var _last_move_t := 0.0
+
 
 func _init():
 	utils = PlayerUtils.new(self)
@@ -36,6 +41,21 @@ func _init():
 ## instantly. Applying the server's yaw would snap it back to an old value
 ## each snapshot.
 func set_pose(pose: Player.Pose, yaw_src: Player.YawSource):
+	var pos := Vector3(pose.x, pose.y, pose.z)
+	if pos != _last_pos:
+		var now := UTime.now_s()
+		if _last_pos != Vector3.INF:
+			var dist := (
+				Vector2(pos.x - _last_pos.x, pos.z - _last_pos.z).length()
+			)
+			var speed := dist / maxf(now - _last_move_t, 0.001)
+			if speed > _JUMP_SPEED:
+				PlayerLog.line(
+					"JUMP sid=%d dist=%.3f speed=%.1f" % [sid, dist, speed]
+				)
+		_last_pos = pos
+		_last_move_t = now
+
 	global_position.x = pose.x
 	global_position.y = pose.y
 	global_position.z = pose.z

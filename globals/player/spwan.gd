@@ -46,7 +46,7 @@ func _handle_spawn(resr: PackedScene, sid: int):
 	)
 
 	if resr == _PLAYER_SELF:
-		UdpClient.locsim.seed(pose[0], pose[2], pose[3])
+		UdpClient.localsim.seed(pose[0], pose[2], pose[3])
 
 	_spawned[sid] = true
 

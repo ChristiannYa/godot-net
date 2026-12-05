@@ -30,18 +30,19 @@ func _handle_intent_send():
 
 	var seq: int = UdpClient.sender.intent_seq()
 	UdpClient.sender.intent(mv, cam_yaw, jump_ct)
-	UdpClient.locsim.tick(seq, mv.x, mv.y, cam_yaw, jump_ct)
+	UdpClient.localsim.tick(seq, mv.x, mv.y, cam_yaw, jump_ct)
 
 	_apply_predicted_pose()
+	UdpClient.state.dbg_contact(UTime.now_s())
 
 
 func _apply_predicted_pose():
 	# Cover the frames between the scene being added and seed running in the
 	# spawn handler
-	if !UdpClient.locsim.is_seeded():
+	if !UdpClient.localsim.is_seeded():
 		return
 
-	var pos: Vector3 = UdpClient.locsim.render_pos()
+	var pos: Vector3 = UdpClient.localsim.render_pos()
 	player.set_pose(
 		Player.Pose.new(pos.x, pos.y, pos.z, 0.0), Player.YawSource.LOCAL
 	)
